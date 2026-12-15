@@ -43,6 +43,31 @@ Para el modelado base del entorno operativo se emplean estructuras estáticas po
 | **Arreglo (Vector)** | Catálogo de **zonas de cobertura** (ej. `["Centro", "Norte", "Sur", "Este", "Oeste"]`) y **contadores de pedidos por zona**. | Al tratarse de un conjunto fijo y conocido de sectores geográficos, el arreglo permite acceso directo en tiempo constante $O(1)$ mediante índices numéricos, facilitando el conteo acumulado y la consolidación de métricas sin sobrecarga de memoria dinámica. |
 | **Matriz ($N \times N$)** | **Matriz de adyacencia / costos** con los tiempos base de traslado (en minutos) entre los $N$ nodos principales del mapa. | Representa de forma directa e intuitiva la conectividad entre todos los pares de puntos $(i, j)$. Permite verificar si existe conexión directa y obtener el peso de una calle en tiempo $O(1)$, sirviendo como base estructural para los recorridos y cálculos de rutas posteriores. |
 
+## Actividad 2: Estructuras lineales estáticas
+
+### 1. Uso de un vector: almacenamiento y búsqueda de instalaciones
+Se utilizará un vector de tipo String para almacenar los nombres de las instalaciones del campus.
+
+Las operaciones que se implementarán serán:
+- Almacenar las instalaciones.
+- Recorrer el vector y mostrar sus elementos.
+- Buscar una instalación por su nombre.
+- Ordenar alfabéticamente las instalaciones mediante el método de burbuja.
+
+### 2. Uso de una matriz: representación y análisis de distancias
+Se utilizará una matriz bidimensional de tipo int para representar las conexiones entre las instalaciones del campus.
+
+Cada fila y columna representa una instalación. Los valores indican la distancia en metros entre dos lugares.
+- 0: representa la misma instalación.
+- Un número positivo: representa la distancia entre dos instalaciones conectadas.
+- -1: indica que no existe una conexión directa.
+
+### 3. Resultado
+La implementación de vectores y matrices permite organizar y procesar la información necesaria para el Sistema Inteligente de Rutas y Recomendación para un Campus Universitario.
+
+El vector facilita el almacenamiento, búsqueda y ordenamiento de las instalaciones, mientras que la matriz permite representar las distancias y conexiones existentes entre ellas.
+
+Ambas estructuras constituyen la base para implementar posteriormente un grafo y aplicar algoritmos como BFS, DFS, Dijkstra y A*, con el objetivo de encontrar rutas convenientes dentro del campus.
 
 ## Actividad 3: Estructuras lineales y dinámicas
 
