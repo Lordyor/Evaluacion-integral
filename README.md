@@ -1,47 +1,47 @@
 ## Actividad 1: Planteamiento del Problema y Modelado Inicial
 
 ### 1. Definición del Problema y Contexto
-En entornos urbanos con alta densidad comercial, los servicios de entrega a domicilio (*delivery*) enfrentan demoras críticas debido a la asignación ineficiente de repartidores, el cálculo estático de rutas sin considerar tiempos de traslado entre zonas y la falta de recomendaciones inteligentes sobre el tipo de transporte adecuado según las características del pedido.
+En campus universitarios amplios y con alta afluencia estudiantil (especialmente durante las primeras semanas de clase o periodos de exámenes), los estudiantes, docentes y visitantes enfrentan dificultades para ubicarse rápidamente entre pabellones, laboratorios, oficinas administrativas y zonas de estudio. Además, la falta de información en tiempo real sobre disponibilidad de espacios o rutas accesibles genera pérdida de tiempo y congestión en pasillos y áreas comunes.
 
-El presente proyecto plantea el desarrollo de un **Sistema Inteligente de Rutas y Recomendación para Delivery**, capaz de gestionar zonas de cobertura, calcular rutas óptimas entre puntos de distribución y recomendar decisiones operativas de despacho de manera automatizada e integrada.
+El presente proyecto plantea el desarrollo de un **Sistema Inteligente de Rutas y Recomendación para Campus Universitario**, diseñado para guiar a los usuarios mediante rutas óptimas entre instalaciones, gestionar solicitudes de atención o reserva de espacios, y recomendar ambientes ideales según sus necesidades académicas.
 
 ---
 
 ### 2. Especificación del Sistema
 
 #### Datos de Entrada
-* **Red geográfica:** Nodos (locales comerciales, intersecciones y puntos de entrega) y matriz de tiempos/distancias entre ellos.
-* **Catálogo de zonas:** Arreglo fijo con los sectores o distritos de cobertura operativa.
-* **Datos del pedido:** Identificador, punto de origen, punto de destino, peso/fragilidad del paquete y franja horaria (normal o hora punta).
-* **Flota de repartidores:** Registro dinámico de repartidores activos en turno, ubicación actual y disponibilidad.
+* **Mapa del campus:** Nodos (pabellones, aulas, biblioteca, laboratorios, cafetería, tópicos y accesos) junto con la matriz de tiempos de caminata o distancias (en metros/minutos) entre ellos.
+* **Catálogo de sectores/pabellones:** Arreglo fijo con los bloques principales del campus y su capacidad o conteo de afluencia.
+* **Datos de consulta del usuario:** Punto de origen actual, destino deseado, perfil de actividad (estudio individual, trabajo grupal, trámite, laboratorio) y requerimiento de accesibilidad (rampa/ascensor).
+* **Espacios y salas disponibles:** Registro dinámico de salas de estudio, cubículos o laboratorios habilitados en el horario actual.
 
 #### Procesos Principales
-1. **Recepción y encolamiento:** Registro de pedidos entrantes respetando el orden estricto de llegada (FIFO).
-2. **Cálculo de ruta óptima:** Búsqueda del camino de menor costo temporal entre el local y el cliente sobre la red de calles.
-3. **Motor de recomendación:** Evaluación de reglas de decisión para sugerir el vehículo óptimo (bicicleta, moto o auto) o locales alternativos ante saturación.
-4. **Gestión de flota y trazabilidad:** Asignación de repartidores activos, ordenamiento de opciones por tiempo estimado y control de historial de cambios (deshacer modificaciones).
+1. **Recepción y encolamiento de solicitudes:** Gestión de consultas de orientación o turnos de reserva de cubículos respetando el orden estricto de llegada (FIFO).
+2. **Cálculo de ruta óptima:** Búsqueda del recorrido más corto o rápido entre dos puntos del campus sobre el grafo de pasillos, escaleras y rampas.
+3. **Motor de recomendación inteligente:** Evaluación de reglas de decisión para sugerir el espacio más adecuado (ej. sala silenciosa en biblioteca, mesa colaborativa, laboratorio libre) según el objetivo del estudiante y la ocupación actual.
+4. **Control de navegación y trazabilidad:** Ordenamiento de ambientes recomendados por cercanía/disponibilidad y registro de historial de búsqueda para retroceder pasos (deshacer última ruta o filtro).
 
 #### Restricciones
-* Los pedidos deben despacharse considerando únicamente aristas (calles) válidas y habilitadas en la red.
-* Un repartidor solo puede atender un pedido activo a la vez hasta completar su entrega.
-* Las zonas de cobertura y el número base de nodos principales de la ciudad son fijos durante la ejecución del turno.
-* No se pueden procesar despachos si la cola de pedidos está vacía o si no existen repartidores disponibles.
+* Los desplazamientos deben calcularse únicamente sobre tramos peatonales habilitados y conectados dentro del campus.
+* Si el usuario requiere accesibilidad reducida, el sistema debe restringir tramos con escaleras y priorizar rampas o ascensores.
+* La estructura física de pabellones principales del campus es fija durante la ejecución del sistema.
+* No se pueden asignar espacios ni procesar turnos si la cola de solicitudes está vacía o si no hay ambientes disponibles en el bloque horario.
 
 #### Salida Esperada
-* **Ruta óptima detallada:** Secuencia ordenada de nodos desde el origen hasta el destino junto con el tiempo total estimado de entrega.
-* **Recomendación operativa:** Modalidad de transporte sugerida según las condiciones del pedido y el tráfico.
-* **Reportes y métricas:** Listado ordenado de tiempos de entrega por zona y estado actualizado de la cola de atención y flota disponible.
+* **Ruta peatonal detallada:** Secuencia ordenada de puntos de referencia desde el origen hasta el destino junto con el tiempo estimado de caminata.
+* **Recomendación de ambiente:** Sugerencia personalizada del espacio ideal disponible (pabellón, piso y tipo de sala) acorde a la actividad del usuario.
+* **Reportes y métricas:** Listado ordenado de espacios por cercanía o disponibilidad y estado actualizado de la cola de atención y afluencia por pabellón.
 
 ---
 
 ### 3. Justificación de Estructuras Lineales Estáticas (Arreglos y Matrices)
 
-Para el modelado base del entorno operativo se emplean estructuras estáticas por las siguientes razones técnicas:
+Para el modelado estructural base del campus se emplean estructuras lineales estáticas por las siguientes razones técnicas:
 
 | Estructura | Información Gestionada | Pertinencia Técnica |
 | :--- | :--- | :--- |
-| **Arreglo (Vector)** | Catálogo de **zonas de cobertura** (ej. `["Centro", "Norte", "Sur", "Este", "Oeste"]`) y **contadores de pedidos por zona**. | Al tratarse de un conjunto fijo y conocido de sectores geográficos, el arreglo permite acceso directo en tiempo constante $O(1)$ mediante índices numéricos, facilitando el conteo acumulado y la consolidación de métricas sin sobrecarga de memoria dinámica. |
-| **Matriz ($N \times N$)** | **Matriz de adyacencia / costos** con los tiempos base de traslado (en minutos) entre los $N$ nodos principales del mapa. | Representa de forma directa e intuitiva la conectividad entre todos los pares de puntos $(i, j)$. Permite verificar si existe conexión directa y obtener el peso de una calle en tiempo $O(1)$, sirviendo como base estructural para los recorridos y cálculos de rutas posteriores. |
+| **Arreglo (Vector)** | Catálogo fijo de **pabellones o zonas del campus** (ej. `["Pabellón A", "Pabellón B", "Biblioteca", "Laboratorios", "Administración"]`) y **contadores de visitas por zona**. | Dado que los bloques arquitectónicos principales del campus son fijos y conocidos, el arreglo permite acceso directo en tiempo constante $O(1)$ mediante índices numéricos, facilitando el registro de afluencia y consultas rápidas sin consumo innecesario de memoria dinámica. |
+| **Matriz ($N \times N$)** | **Matriz de adyacencia / costos** con los tiempos estimados de caminata (en segundos o minutos) entre los $N$ puntos clave del campus. | Modela de forma exacta la conectividad directa entre todos los pares de nodos $(i, j)$ del recinto. Permite validar en tiempo $O(1)$ si existe un pasillo o conexión directa entre dos instalaciones y obtener su peso, sirviendo como base para los algoritmos de búsqueda de rutas. |
 
 ## Actividad 2: Estructuras lineales estáticas
 
