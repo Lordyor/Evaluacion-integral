@@ -42,3 +42,72 @@ Para el modelado base del entorno operativo se emplean estructuras estáticas po
 | :--- | :--- | :--- |
 | **Arreglo (Vector)** | Catálogo de **zonas de cobertura** (ej. `["Centro", "Norte", "Sur", "Este", "Oeste"]`) y **contadores de pedidos por zona**. | Al tratarse de un conjunto fijo y conocido de sectores geográficos, el arreglo permite acceso directo en tiempo constante $O(1)$ mediante índices numéricos, facilitando el conteo acumulado y la consolidación de métricas sin sobrecarga de memoria dinámica. |
 | **Matriz ($N \times N$)** | **Matriz de adyacencia / costos** con los tiempos base de traslado (en minutos) entre los $N$ nodos principales del mapa. | Representa de forma directa e intuitiva la conectividad entre todos los pares de puntos $(i, j)$. Permite verificar si existe conexión directa y obtener el peso de una calle en tiempo $O(1)$, sirviendo como base estructural para los recorridos y cálculos de rutas posteriores. |
+
+
+## Actividad 3: Estructuras lineales y dinámicas
+
+### 1. Aplicación de la lista enlazada
+La lista almacenará los recorridos que los estudiantes consultan dentro del campus.
+
+Cada recorrido tendrá:
+- Identificador de la ruta.
+- Ubicación de origen.
+- Ubicación de destino.
+- Distancia total en metros.
+
+| ID | Origen      | Destino      | Distancia |
+|----|-------------|--------------|-----------|
+| 1  | Aula        | Biblioteca   | 80 m      |
+| 2  | Biblioteca  | Laboratorio  | 100 m     |
+| 3  | Cafetería   | Auditorio    | 130 m     |
+
+### 2. Operaciones implementadas
+Se desarrollarán cuatro operaciones principales:
+1. Inserción: agregar nuevos recorridos a la lista.
+2. Recorrido: mostrar todos los recorridos registrados.
+3. Búsqueda: localizar una ruta mediante su identificador.
+4. Eliminación: retirar un recorrido mediante su identificador.
+
+### 3. Resultado
+La implementación de listas enlazadas simples permite administrar dinámicamente los recorridos registrados en el Sistema Inteligente de Rutas y Recomendación para un Campus Universitario.
+Mediante las operaciones de inserción, recorrido, búsqueda y eliminación, se demuestra cómo esta estructura facilita la gestión de información que puede cambiar constantemente.
+Además, complementa las estructuras utilizadas anteriormente: los vectores almacenan las instalaciones, las matrices representan las distancias y las listas enlazadas administran los recorridos registrados.
+
+## Actividad 4: Estructuras LIFO y FIFO
+
+### 1. Implementación de una pila (LIFO)
+Situación: un estudiante está recorriendo el campus y desea regresar a sus ubicaciones anteriores.
+La pila almacenará las ubicaciones visitadas. Si el estudiante desea retroceder, el sistema recuperará primero la última ubicación registrada.
+
+Operaciones implementadas:
+- push(): registrar una ubicación.
+- pop(): retirar y recuperar la última ubicación.
+- peek(): consultar la última ubicación sin eliminarla.
+- mostrar(): visualizar el historial de ubicaciones.
+
+### 2. Implementación de una cola (FIFO)
+Situación: varios estudiantes solicitan recomendaciones de rutas dentro del campus. El sistema debe procesar las solicitudes respetando el orden de llegada.
+La cola almacenará las solicitudes pendientes hasta que el sistema las procese.
+
+Operaciones implementadas:
+- offer(): agregar una solicitud al final de la cola.
+- poll(): retirar y procesar la primera solicitud.
+- peek(): consultar la siguiente solicitud sin retirarla.
+- mostrar(): visualizar las solicitudes pendientes.
+
+### 3. Diferencias
+
+| Característica | Pila (LIFO)                          | Cola (FIFO)                                     |
+|----------------|--------------------------------------|-------------------------------------------------|
+| Funcionamiento | Último en entrar, primero en salir.  | Primero en entrar, primero en salir.            |
+| Aplicación     | Historial de ubicaciones.            | Solicitudes de rutas.                           |
+| Inserción      | `push()`                             | `offer()`                                       |
+| Eliminación    | `pop()`                              | `poll()`                                        |
+| Consulta       | `peek()`                             | `peek()`                                        |
+| Ejemplo        | Retroceder al lugar anterior.        | Atender primero al estudiante que llegó antes.  |
+
+### 4. Resultado
+La implementación de las estructuras LIFO y FIFO permite incorporar nuevas funcionalidades al Sistema Inteligente de Rutas y Recomendación para un Campus Universitario.
+La pila facilita la navegación mediante el historial de ubicaciones y la posibilidad de retroceder a lugares anteriores. Por otro lado, la cola permite organizar y procesar las solicitudes de los estudiantes respetando el orden de llegada.
+Ambas estructuras demuestran cómo diferentes métodos de organización de datos pueden solucionar necesidades específicas dentro de un mismo sistema.
+
