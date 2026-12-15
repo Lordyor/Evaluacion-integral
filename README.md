@@ -134,5 +134,25 @@ Operaciones implementadas:
 ### 4. Resultado
 La implementación de las estructuras LIFO y FIFO permite incorporar nuevas funcionalidades al Sistema Inteligente de Rutas y Recomendación para un Campus Universitario.
 La pila facilita la navegación mediante el historial de ubicaciones y la posibilidad de retroceder a lugares anteriores. Por otro lado, la cola permite organizar y procesar las solicitudes de los estudiantes respetando el orden de llegada.
+
+## Actividad 5: Recursividad y ordenamiento recursivo
+
+### 1. Operación recursiva vinculada al problema: cálculo de distancia total de un recorrido peatonal
+**Contexto:** Cuando un estudiante consulta una ruta compuesta por varios tramos consecutivos dentro del campus (por ejemplo, `Aula -> Biblioteca -> Laboratorio -> Cafetería`), el sistema necesita sumar la distancia en metros de cada tramo para mostrar el recorrido total.
+
+**Funcionamiento:**
+* **Caso base:** Cuando el índice alcanza el final del arreglo de tramos (`indice == tramos.length`), ya no quedan tramos por sumar y la función devuelve `0`.
+* **Llamada recursiva:** Suma la distancia del tramo en la posición `indice` con el resultado de llamarse a sí misma pasando `indice + 1`, reduciendo el problema en un tramo por llamada hasta llegar al caso base.
+
+### 2. Algoritmo recursivo de ordenamiento: Merge Sort sobre distancias de rutas
+**Contexto:** El sistema evalúa distintas rutas candidatas entre instalaciones del campus (con sus distancias en metros) y necesita ordenarlas de menor a mayor para priorizar primero las más cortas para el usuario.
+
+**Funcionamiento:**
+* **Caso base:** Si el segmento del arreglo tiene `0` o `1` elemento (`inicio >= fin`), ya está ordenado y la recursión se detiene.
+* **Llamada recursiva:** Calcula el punto medio (`medio = inicio + (fin - inicio) / 2`), llama recursivamente a `ordenarPorDistancia` sobre la mitad izquierda (`inicio` a `medio`) y sobre la mitad derecha (`medio + 1` a `fin`), y luego une ambas mitades ya ordenadas mediante `mezclar`.
+
+### 3. Justificación técnica y eficiencia
+* **Operación recursiva:** Tiene complejidad temporal $O(n)$ y espacial $O(n)$ por la pila de llamadas, siendo adecuada para recorrer de forma directa la secuencia de tramos de una ruta.
+* **Merge Sort:** Frente al ordenamiento por burbuja de complejidad cuadrática $O(n^2)$ usado en la Actividad 2, Merge Sort mantiene $O(n \log n)$ mediante *divide y vencerás* al ordenar varias rutas o tiempos de caminata.
 Ambas estructuras demuestran cómo diferentes métodos de organización de datos pueden solucionar necesidades específicas dentro de un mismo sistema.
 
