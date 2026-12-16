@@ -156,3 +156,60 @@ La pila facilita la navegación mediante el historial de ubicaciones y la posibi
 * **Merge Sort:** Frente al ordenamiento por burbuja de complejidad cuadrática $O(n^2)$ usado en la Actividad 2, Merge Sort mantiene $O(n \log n)$ mediante *divide y vencerás* al ordenar varias rutas o tiempos de caminata.
 Ambas estructuras demuestran cómo diferentes métodos de organización de datos pueden solucionar necesidades específicas dentro de un mismo sistema.
 
+## Actividad 7: Árbol de decisión basado en IA básica
+
+### 1. Estructura de decisión utilizada
+
+El motor de recomendación inteligente (proceso 3 del sistema) usa un **árbol binario de decisión**. Cada **nodo interno** es una pregunta con respuesta Sí/No sobre los datos de la consulta del usuario (perfil de actividad y disponibilidad de espacios). Cada **hoja** es una recomendación final.
+
+Datos de entrada de cada consulta: perfil (`individual`, `grupal`, `tramite`, `laboratorio`), ocupación actual de la Biblioteca (%), disponibilidad de cubículo grupal y disponibilidad de laboratorio.
+
+```mermaid
+flowchart TD
+    A{"¿El perfil es trámite?"} -- Sí --> R1["Oficinas administrativas<br/>(Administración, piso 1)"]
+    A -- No --> B{"¿El perfil es laboratorio?"}
+    B -- Sí --> C{"¿Hay laboratorio libre?"}
+    C -- Sí --> R2["Laboratorio libre"]
+    C -- No --> R3["Cola de espera del laboratorio"]
+    B -- No --> D{"¿El perfil es trabajo grupal?"}
+    D -- Sí --> E{"¿Hay cubículo grupal disponible?"}
+    E -- Sí --> R4["Cubículo grupal<br/>(Biblioteca, piso 2)"]
+    E -- No --> R5["Mesa colaborativa<br/>(Cafetería)"]
+    D -- No --> F{"¿Ocupación de la Biblioteca < 80%?"}
+    F -- Sí --> R6["Sala silenciosa<br/>(Biblioteca, piso 3)"]
+    F -- No --> R7["Aula libre<br/>(Pabellón A, piso 1)"]
+```
+
+### 2. Implementación (Java)
+
+El árbol se construye con la clase `NodoDecision` (pregunta o recomendación, con hijos `si` y `no`). La decisión se obtiene recorriendo el árbol desde la raíz hasta una hoja de forma **recursiva**:
+
+```java
+static String recomendar(NodoDecision nodo, Consulta c) {
+    if (nodo.esHoja()) {                       // caso base: hoja = decisión final
+        return nodo.texto;
+    }
+    boolean respuesta = nodo.condicion.test(c);
+    return recomendar(respuesta ? nodo.si : nodo.no, c);   // llamada recursiva
+}
+```
+
+Código completo: [`ArbolRecomendacion.java`](ArbolRecomendacion.java).
+
+### 3. Ejemplo de ejecución
+
+| Consulta | Camino recorrido | Decisión producida |
+|---|---|---|
+| Estudio individual, Biblioteca al 60% | trámite? No → laboratorio? No → grupal? No → ocupación < 80%? Sí | **Sala silenciosa** (Biblioteca, piso 3) |
+| Estudio individual, Biblioteca al 90% | trámite? No → laboratorio? No → grupal? No → ocupación < 80%? No | **Aula libre** (Pabellón A) |
+| Trabajo grupal, sin cubículo libre | trámite? No → laboratorio? No → grupal? Sí → cubículo? No | **Mesa colaborativa** (Cafetería) |
+| Laboratorio, hay uno libre | trámite? No → laboratorio? Sí → libre? Sí | **Laboratorio libre** |
+| Trámite | trámite? Sí | **Oficinas administrativas** |
+
+### 4. Relación con la IA básica y decisión que produce
+
+- **Relación con la IA básica:** los árboles de decisión son un modelo clásico de IA para **clasificar y recomendar**: el sistema evalúa atributos de entrada y llega a una conclusión mediante reglas. Aquí las reglas están definidas por el equipo (IA basada en reglas o sistema experto simple). En un sistema real, el mismo árbol podría **aprenderse a partir de datos** de uso (por ejemplo, con el algoritmo ID3), manteniendo la misma estructura.
+- **Decisión que produce dentro del sistema:** el espacio recomendado (pabellón, piso y tipo de sala) para cada solicitud. La solicitud se toma de la **cola FIFO** (Actividad 4), y el destino recomendado alimenta el cálculo de la **ruta óptima** sobre el grafo (Actividad 6).
+- **Eficiencia:** cada consulta recorre un solo camino de la raíz a una hoja, con costo O(h), donde h es la altura del árbol (aquí, 4 preguntas como máximo).
+- **Por qué un árbol:** la decisión se toma como una secuencia de preguntas con respuestas excluyentes, y el árbol permite ver exactamente qué reglas llevaron a cada recomendación, lo que facilita justificarla.
+
