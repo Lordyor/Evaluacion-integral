@@ -176,6 +176,17 @@ Ambas estructuras demuestran cómo diferentes métodos de organización de datos
 
 ## Actividad 6: Grafos y búsqueda
 Se elige el DFS porque se busca el calcular el tiempo que tomaria llegar desde la entrada hasta todas las zonas del campus, y para lograr esto se tienen que recorrer todos los nodos y así poder hacer un cálculo de tiempo estimado. Acerca de la lógica, primero partiria desde el nodo a, la entrada, y el más cercano a este es el nodo b, el salón 1, los más cercanos a este último son el e, la psicina, el d, Salon 3, y el c, el salón 2. Así sucecivamente hasta llegar a todas las áreas y calcular el tiempo que toma en llegar a cada una.
+
+flowchart TD
+    a((a)) <--> b((b))
+    e((e)) <--> b((b))
+    b((b)) <--> c((c))
+    b((b)) <--> d((d))
+    b((b)) <--> g((g))
+    c((c)) <--> g((g))
+    g((g)) <--> d((d))
+    g((g)) <--> f((f))
+    
 La útilidad de este algortimo seria la de calcular cuanto tiempo tomaria a un estdiante nuevo o que solo necesita saber el tiempo que le tomaria moverse por el campus.
 
 
