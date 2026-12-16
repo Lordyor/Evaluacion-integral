@@ -284,3 +284,4 @@ El video en YouTube se realizó con las cámaras prendidas de los integrantes qu
 | [Nombre] | [Actividad(es)] |
 | Josept Mattias Yalan Lara | Actividad 7 y cierre de la integración |
 
+Lin del video: https://www.youtube.com/watch?v=LV34BrH62gw
