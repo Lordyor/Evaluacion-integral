@@ -7,9 +7,9 @@
 | Integrante | Responsabilidad |
 |---|---|
 | Cesar Augusto Chavero Mejias | Actividad 5 |
-| Jorge Gabriel Zuñiga Soto | [Actividad X] |
-| Roy Orlando Granados Aguilar | [Actividad X] |
-| Imanol Humberto Ponce de León Portal | [Actividad X] |
+| Jorge Gabriel Zuñiga Soto | [Actividad 2, 3, y 4] |
+| Roy Orlando Granados Aguilar | [Actividad 6] |
+| Imanol Humberto Ponce de León Portal | [Actividad 1] |
 | Josept Mattias Yalan Lara | Actividad 7 (árbol de decisión) y Actividad 8 (integración final) |
 
 ## Descripción del problema
@@ -173,6 +173,11 @@ La pila facilita la navegación mediante el historial de ubicaciones y la posibi
 * **Operación recursiva:** Tiene complejidad temporal $O(n)$ y espacial $O(n)$ por la pila de llamadas, siendo adecuada para recorrer de forma directa la secuencia de tramos de una ruta.
 * **Merge Sort:** Frente al ordenamiento por burbuja de complejidad cuadrática $O(n^2)$ usado en la Actividad 2, Merge Sort mantiene $O(n \log n)$ mediante *divide y vencerás* al ordenar varias rutas o tiempos de caminata.
 Ambas estructuras demuestran cómo diferentes métodos de organización de datos pueden solucionar necesidades específicas dentro de un mismo sistema.
+
+## Actividad 6: Grafos y búsqueda
+Se elige el DFS porque se busca el calcular el tiempo que tomaria llegar desde la entrada hasta todas las zonas del campus, y para lograr esto se tienen que recorrer todos los nodos y así poder hacer un cálculo de tiempo estimado. Acerca de la lógica, primero partiria desde el nodo a, la entrada, y el más cercano a este es el nodo b, el salón 1, los más cercanos a este último son el e, la psicina, el d, Salon 3, y el c, el salón 2. Así sucecivamente hasta llegar a todas las áreas y calcular el tiempo que toma en llegar a cada una.
+La útilidad de este algortimo seria la de calcular cuanto tiempo tomaria a un estdiante nuevo o que solo necesita saber el tiempo que le tomaria moverse por el campus.
+
 
 ## Actividad 7: Árbol de decisión basado en IA básica
 
