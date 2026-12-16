@@ -213,3 +213,37 @@ Código completo: [`ArbolRecomendacion.java`](ArbolRecomendacion.java).
 - **Eficiencia:** cada consulta recorre un solo camino de la raíz a una hoja, con costo O(h), donde h es la altura del árbol (aquí, 4 preguntas como máximo).
 - **Por qué un árbol:** la decisión se toma como una secuencia de preguntas con respuestas excluyentes, y el árbol permite ver exactamente qué reglas llevaron a cada recomendación, lo que facilita justificarla.
 
+## Actividad 8: Integración final y sustentación
+
+### 1. Flujo integrado del sistema
+
+```mermaid
+flowchart LR
+    S["Solicitud del usuario"] --> Q["Cola FIFO<br/>(orden de llegada)"]
+    Q --> T["Árbol de decisión<br/>(espacio recomendado)"]
+    T --> G["Grafo + búsqueda<br/>(ruta óptima)"]
+    M["Matriz de distancias"] --> G
+    G --> MS["Merge Sort<br/>(rutas por distancia)"]
+    MS --> R["Respuesta: ruta y espacio"]
+    R --> P["Pila LIFO<br/>(historial para retroceder)"]
+    R --> L["Lista enlazada<br/>(recorridos registrados)"]
+```
+
+### 2. Explicación técnica y decisiones del equipo
+
+- **Vector y matriz:** el catálogo de pabellones es fijo, por lo que un arreglo da acceso directo O(1); la matriz de distancias representa las conexiones entre todos los pares de lugares y sirve de base para el grafo.
+- **Lista enlazada:** el número de recorridos registrados cambia constantemente, así que una estructura dinámica evita fijar un tamaño máximo.
+- **Pila y cola:** la pila se usa donde importa lo más reciente (retroceder); la cola donde importa el orden de llegada (atender solicitudes con equidad). Intercambiarlas rompería ambos comportamientos.
+- **Recursividad y Merge Sort:** Merge Sort ordena las rutas en O(n log n), frente al ordenamiento por burbuja O(n²) de la Actividad 2.
+- **Grafo y búsqueda:** el campus se modela como grafo ponderado para calcular la ruta más conveniente.
+- **Árbol de decisión:** aporta la parte de IA básica: transforma el perfil del usuario y la disponibilidad en una recomendación explicable.
+
+### 3. Sustentación y video
+
+El video en YouTube se realizó con las cámaras prendidas de los integrantes que exponen y explica el problema elegido, las estructuras utilizadas, cómo se resolvió la propuesta, por qué se llegó a esa solución y las decisiones técnicas del equipo. El enlace está en la sección **Video de exposición** al inicio de este README.
+
+| Integrante | Parte expuesta en el video |
+|---|---|
+| [Nombre] | [Actividad(es)] |
+| Josept Mattias Yalan Lara | Actividad 7 y cierre de la integración |
+
