@@ -6,7 +6,7 @@
 
 | Integrante | Responsabilidad |
 |---|---|
-| Cesar Augusto Chavero Mejias | [Actividad X] |
+| Cesar Augusto Chavero Mejias | Actividad 5 |
 | Jorge Gabriel Zuñiga Soto | [Actividad X] |
 | Roy Orlando Granados Aguilar | [Actividad X] |
 | Imanol Humberto Ponce de León Portal | [Actividad X] |
