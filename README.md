@@ -1,3 +1,21 @@
+# Sistema Inteligente de Rutas y Recomendación para Campus Universitario
+
+**Curso:** Algoritmo y Estructura de Datos Basados en Inteligencia Artificial · **Código:** 30710 · **Evaluación:** Evaluación Integral Final
+
+## Integrantes
+
+| Integrante | Responsabilidad |
+|---|---|
+| Cesar Augusto Chavero Mejias | [Actividad X] |
+| Jorge Gabriel Zuñiga Soto | [Actividad X] |
+| Roy Orlando Granados Aguilar | [Actividad X] |
+| Imanol Humberto Ponce de León Portal | [Actividad X] |
+| Josept Mattias Yalan Lara | Actividad 7 (árbol de decisión) y Actividad 8 (integración final) |
+
+## Descripción del problema
+
+En campus amplios y con mucha afluencia, los estudiantes tienen dificultades para ubicarse entre pabellones, laboratorios y zonas de estudio, y no saben qué espacios están disponibles. El proyecto propone un sistema que **recibe solicitudes en orden de llegada, calcula la ruta más conveniente entre dos puntos, recomienda el espacio más adecuado según la actividad del usuario y guarda un historial para retroceder**.
+
 ## Actividad 1: Planteamiento del Problema y Modelado Inicial
 
 ### 1. Definición del Problema y Contexto
